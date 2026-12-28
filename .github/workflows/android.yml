@@ -1,0 +1,77 @@
+name: APK Android
+
+# Compila o app Android a partir do index.html da raiz.
+# - A cada envio para main: gera o APK e o deixa em "Artifacts" da execução.
+# - Ao criar uma tag v* (ex.: v1.4.0): publica também uma Release com o APK anexado.
+# A assinatura usa a chave guardada nos Secrets do repositório; sem ela, sai só o APK de depuração.
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+    paths: [ 'index.html', 'android/**', '.github/workflows/android.yml' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Usar o index.html da raiz dentro do app
+        run: cp ../index.html app/src/main/assets/www/index.html
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-34 build-tools;34.0.0'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Chave de assinatura (Secrets)
+        env:
+          KS_B64: ${{ secrets.SAMSA_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.SAMSA_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SAMSA_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.SAMSA_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > release.keystore
+            printf 'storeFile=release.keystore\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$KS_PASS" "$KEY_ALIAS" "$KEY_PASS" > keystore.properties
+            echo "SIGNED=1" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Secrets da chave não configurados: será gerado só o APK de depuração."
+          fi
+
+      - name: Compilar
+        run: |
+          chmod +x gradlew
+          if [ "$SIGNED" = "1" ]; then ./gradlew assembleRelease --no-daemon; else ./gradlew assembleDebug --no-daemon; fi
+          mkdir -p ../dist
+          VER=$(grep -m1 versionName app/build.gradle | sed -E 's/.*"(.*)".*/\1/')
+          if [ "$SIGNED" = "1" ]; then cp app/build/outputs/apk/release/app-release.apk ../dist/Samsa-$VER.apk
+          else cp app/build/outputs/apk/debug/app-debug.apk ../dist/Samsa-$VER-debug.apk; fi
+          rm -f release.keystore keystore.properties
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: samsa-apk
+          path: dist/*.apk
+          if-no-files-found: error
+
+      - name: Release (só em tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.apk
+          generate_release_notes: true

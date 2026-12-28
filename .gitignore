@@ -1,0 +1,17 @@
+# Chave de assinatura: nunca versionar
+*.keystore
+*.jks
+keystore.properties
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.iml
+.idea/
+dist/
+
+# Sistema
+.DS_Store
+Thumbs.db
