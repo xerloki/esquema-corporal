@@ -4,6 +4,10 @@ O Samsa substitui a ficha de local e o esquema corporal: você marca as lesões 
 
 O mesmo guia está dentro do app, em **Ocorrências → Guia rápido**.
 
+## Instalar
+
+Abra **https://xerloki.github.io/esquema-corporal/** no Chrome e toque em **⋮ → Adicionar à tela inicial**. O Samsa passa a abrir como um app, funciona offline e pode usar o GPS e o microfone do aparelho.
+
 ## Primeira abertura
 
 O app pede o **nome e a matrícula do perito**. Eles entram automaticamente em cada ocorrência nova, na ficha e no PDF. Para mudar depois: **Ocorrências → Perito deste aparelho → Alterar**.
@@ -27,7 +31,6 @@ O app pede o **nome e a matrícula do perito**. Eles entram automaticamente em c
 ## Seus dados
 
 - Cada alteração é salva na hora, no próprio aparelho. Não há nuvem.
-- No app Android, uma cópia de segurança vai para a pasta **Downloads** automaticamente; a data da última cópia aparece na ficha.
 - Se surgir a **faixa vermelha** no topo, o aparelho parou de gravar: toque em **Exportar agora**.
 - Para trocar de aparelho: **Ocorrências → Backup de todas** e, no outro, **Importar arquivo**.
 
@@ -35,4 +38,8 @@ O app pede o **nome e a matrícula do perito**. Eles entram automaticamente em c
 
 - A região é a do POP para o ponto tocado no manequim, que tem proporções médias. Em lesão sobre o limite entre duas regiões, confira o nome. Veja a [validação](VALIDACAO.md).
 - O endereço automático depende de internet; as coordenadas, não.
-- Aberto como arquivo (`index.html` copiado para o aparelho), alguns celulares bloqueiam GPS e microfone. Pelo endereço do site ou pelo app Android, funcionam.
+- O GPS e o microfone funcionam quando o app é aberto pelo endereço do site (ou instalado na tela inicial). Alguns celulares bloqueiam essas funções quando a página é aberta de outra forma.
+
+---
+
+<sub>© 2026 Nazareno Santos. Todos os direitos reservados. Instagram @nazareno.rar · nazarenoferreira09@gmail.com</sub>

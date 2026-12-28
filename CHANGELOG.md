@@ -20,7 +20,7 @@
 - Respostas presumidas (isolado, preservado, PM); presumido não confirmado sai em branco no PDF.
 - Ditado das informações preliminares.
 - Parágrafo das lesões redigido para o laudo.
-- Cópia de segurança automática na pasta Downloads (app Android) e aviso imediato de falha de gravação.
+- Aviso imediato de falha de gravação.
 - Modo sol, de alto contraste.
 - S Pen: marcação de lesões muito próximas.
 - Face anterior da cabeça refeita a partir da prancha do POP.
@@ -28,9 +28,12 @@
 
 ## 1.1
 
-- App Android (WebView), com ditado e gravação de arquivos em Downloads.
-- PWA instalável e funcionamento offline.
+- App instalável (PWA) e funcionamento offline.
 
 ## 1.0
 
 - Manequim 3D masculino e feminino, marcação de lesões por tipo, região anatômica pelo POP, numeração craniocaudal, trajetórias, posição do cadáver, ficha de local, PDF e imagens 4:3.
+
+---
+
+<sub>© 2026 Nazareno Santos. Todos os direitos reservados.</sub>

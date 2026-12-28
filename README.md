@@ -10,9 +10,9 @@ Marque as lesões no manequim e o app dá a região anatômica pelo POP, numera 
 
 [![Versão](https://img.shields.io/badge/vers%C3%A3o-1.4-0B6E7F)](CHANGELOG.md)
 [![Abrir o app](https://img.shields.io/badge/abrir-no%20navegador-0B6E7F)](https://xerloki.github.io/esquema-corporal/)
-[![APK Android](https://github.com/xerloki/esquema-corporal/actions/workflows/android.yml/badge.svg)](https://github.com/xerloki/esquema-corporal/actions/workflows/android.yml)
 ![Offline](https://img.shields.io/badge/funciona-offline-2E7D32)
 ![Sem servidor](https://img.shields.io/badge/dados-s%C3%B3%20no%20aparelho-555)
+![Direitos reservados](https://img.shields.io/badge/direitos-reservados-B3261E)
 
 **[Abrir o app](https://xerloki.github.io/esquema-corporal/)** · [Guia rápido](docs/GUIA.md) · [Validação das regiões](docs/VALIDACAO.md) · [Novidades](CHANGELOG.md)
 
@@ -58,25 +58,15 @@ Marque as lesões no manequim e o app dá a região anatômica pelo POP, numera 
 
 ## Como usar
 
-### No navegador (qualquer aparelho)
+Abra **https://xerloki.github.io/esquema-corporal/** no Chrome.
 
-Abra **https://xerloki.github.io/esquema-corporal/** no Chrome. No celular, toque em **⋮ → Adicionar à tela inicial**: o Samsa passa a abrir como um app e funciona sem internet.
-
-### App Android
-
-Baixe o `Samsa-x.y.apk` na página de [Releases](https://github.com/xerloki/esquema-corporal/releases) e instale (o Android pede para autorizar a instalação). O app Android acrescenta a cópia de segurança automática na pasta **Downloads** e usa o GPS e o microfone do aparelho diretamente.
-
-Requer Android 7 ou mais novo.
-
-### Arquivo único
-
-O `index.html` deste repositório é o app inteiro, com tudo embutido. Pode ser copiado para o aparelho e aberto no Chrome, sem instalação.
+No celular, toque em **⋮ → Adicionar à tela inicial**: o Samsa passa a abrir como um app e funciona sem internet, inclusive com GPS e microfone.
 
 Na primeira abertura o Samsa pede o nome e a matrícula do perito, que passam a entrar em cada ocorrência. O [guia rápido](docs/GUIA.md) mostra o fluxo completo, do acionamento ao PDF.
 
 ## Privacidade e dados
 
-- **Nada sai do aparelho.** Não há servidor, conta, nuvem ou estatística de uso. As ocorrências ficam guardadas no navegador (ou no app Android) do próprio aparelho.
+- **Nada sai do aparelho.** Não há servidor, conta, nuvem ou estatística de uso. As ocorrências ficam guardadas no navegador do próprio aparelho.
 - A única conexão opcional é a busca do **endereço** a partir das coordenadas, feita só quando o perito toca no botão.
 - Para trocar de aparelho: **Ocorrências → Backup de todas** e, no outro, **Importar arquivo**.
 - Limpar os dados do navegador apaga as ocorrências. Faça backups.
@@ -88,28 +78,15 @@ As regiões foram conferidas contra as pranchas do POP em 34 pontos anatômicos 
 > [!IMPORTANT]
 > O Samsa é uma ferramenta de apoio ao registro. A descrição e a conclusão periciais são do perito: confira a região sugerida, principalmente em lesões próximas ao limite entre duas regiões.
 
-## Estrutura do repositório
+## Autoria e direitos
 
-```
-├── index.html                  App completo (arquivo único, com o Three.js embutido)
-├── manifest.webmanifest        Manifesto do PWA
-├── sw.js                       Service worker (funcionamento offline)
-├── icon-*.png                  Ícones
-├── android/                    Projeto Android (WebView) que embute o index.html
-├── docs/                       Guia, validação e capturas de tela
-└── .github/workflows/          Compilação automática do APK
-```
+**© 2026 Nazareno Santos. Todos os direitos reservados.**
+Instagram [@nazareno.rar](https://instagram.com/nazareno.rar) · nazarenoferreira09@gmail.com
 
-O site é publicado pelo GitHub Pages a partir da raiz da branch `main`.
+Este aplicativo é disponibilizado **apenas para uso**, pela página acima. O código **não** é aberto: não é permitido copiar, modificar, redistribuir ou publicar o código, no todo ou em parte, sem autorização expressa do autor. Para usar em outra instituição ou integrar a outro sistema, fale comigo. Ver [COPYRIGHT.md](COPYRIGHT.md).
 
-## Compilar o APK
-
-A cada envio que altera o `index.html` ou a pasta `android/`, o GitHub Actions compila o APK e o deixa disponível na execução (*Artifacts*). Ao criar uma tag `v*` (por exemplo `v1.4.0`), o APK também é publicado em uma Release.
-
-Detalhes, assinatura e compilação local no Android Studio: [android/README.md](android/README.md).
+O código publicado neste repositório está compactado. O modelo 3D usa a biblioteca [Three.js](https://threejs.org/) (© three.js authors, licença MIT), cuja autoria é mantida no arquivo.
 
 ## Referência
 
 Brasil. Ministério da Justiça e Segurança Pública. Secretaria Nacional de Segurança Pública. *Procedimento Operacional Padrão: Perícia Criminal — Local de Crime*, vol. 6. Brasília: MJSP/SENASP, 2024.
-
-O modelo 3D usa [Three.js](https://threejs.org/) (licença MIT).
